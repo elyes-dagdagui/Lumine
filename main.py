@@ -7,7 +7,7 @@ import core.utils.io_utils as io_utils
 from data.default import COLORS, DIMS, PERFORMANCE_LEVELS, SLOPE, DIRECTION
 print("S")
 
-LOG_PATH="..\\log\\"
+LOG_PATH="log\\"
 NUMERICAL_FORM_PATH=LOG_PATH+"matrix.txt"
 
 io_utils.dir_create(LOG_PATH)
