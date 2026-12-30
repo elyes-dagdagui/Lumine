@@ -1,9 +1,9 @@
-# shaderbasic.py
+# engine.py
 
-from matscreen import matscreen
-from motionfs import exp_lerp_routine
-from color4 import color4
-from vector4 import vector4
+from core.pixel.screen import Screen
+from core.math.interpolation_functions import exp_lerp_routine
+from core.pixel.color4 import Color4
+from core.math.vector4 import Vector4
 from numpy import array
 from time import sleep as dly
 
@@ -24,7 +24,7 @@ def RGBA_EXP_LERP_ROUTINE(color1,color2,slope,x):
          ]
     )
 
-class shaderbasic:
+class Engine:
     def __init__(self,performance):
         self.performance=performance
     def slope2color(self, screen, color1, color2, slope, dir):

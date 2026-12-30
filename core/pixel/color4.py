@@ -1,8 +1,8 @@
 # color4.py
 
-from vector4 import vector4
-from numerical import conv_dec_hex
-class color4:
+from core.math.vector4 import Vector4
+from core.math.conversion import conv_dec_hex
+class Color4:
     def __init__(self,r,g,b,a):
         self.r=r
         self.g=g
@@ -19,6 +19,6 @@ class color4:
     def fbrightness(self):
         return (self.r+self.g+self.b)/3
     def vec4(self):
-        v=vector4()
+        v=Vector4()
         v.set(self.r,self.g,self.b,self.a)
         return v 

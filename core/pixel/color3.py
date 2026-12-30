@@ -1,8 +1,8 @@
-# color.py
+# color3.py
 
-from vector3 import vector3
-from numerical import conv_dec_hex
-class color:
+from core.math.vector3 import Vector3
+from core.math.conversion import conv_dec_hex
+class Color3:
     def __init__(self,r,g,b):
         self.r=r
         self.g=g
@@ -15,6 +15,6 @@ class color:
         b=round(self.b/255,3)
         return [r,g,b]
     def vec3(self):
-        v=vector3()
+        v=Vector3()
         v.set(self.r,self.g,self.b)
         return v 

@@ -1,4 +1,4 @@
-# motionfs.py
+# e_functions.py
 
 from math import e
 

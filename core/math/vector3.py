@@ -1,7 +1,7 @@
 # vector3.py
 
 import math
-class vector3:
+class Vector3:
     def __init__(self):
         self.x=0
         self.y=0
@@ -17,7 +17,7 @@ class vector3:
         return math.sqrt(x*x+y*y+z*z)
     def normalized(self):
         m=self.magnitude()
-        v=vector3()
+        v=Vector3()
         v.set(self.x/m,self.y/m,self.z/m)
         return v
     def get3(self):

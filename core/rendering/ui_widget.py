@@ -1,13 +1,15 @@
-# visuals.py
+# ui_widget.py
 
 import tkinter as tk
-from color4 import color4
+from core.pixel.color4 import Color4
 
 APP_ICON="media\\app_icon.ico"
+APP_NAME="Lumine"
 
-class MAIN_GUI:
+class UIWidget:
     def __init__(self,width,height):
         self.root=tk.Tk()
+        self.root.title("Lumine")
         self.root.iconbitmap(APP_ICON)
         self.root.geometry(f"{width}x{height}")
         self.form=tk.Frame(self.root)
@@ -24,7 +26,7 @@ class MAIN_GUI:
             x1=5
             x2=10
             for k in range(mat.res_w):
-                c=color4(mat.pixels[i][k][0]*255,mat.pixels[i][k][1]*255,mat.pixels[i][k][2]*255,mat.pixels[i][k][3])
+                c=Color4(mat.pixels[i][k][0]*255,mat.pixels[i][k][1]*255,mat.pixels[i][k][2]*255,mat.pixels[i][k][3])
                 colorcode=c.hex()
                 if(i==2):
                     print(c.r,c.g,c.b,f"i={i},k={k},#{colorcode}")

@@ -1,10 +1,10 @@
-# matscreen.py
+# screen.py
 
-from color4 import color4
-from vector4 import vector4
+from core.pixel.color4 import Color4
+from core.math.vector4 import Vector4
 from numpy import array
-from customio import *
-import simpley as smply
+from core.utils.io_utils import *
+import core.utils.check_utils as smply
 
 PIXEL_LEVELS_CHAR  = ('#','+','*','-','.')
 PIXEL_LEVELS_FLOAT = (0.75,0.5,0.25,0.1)
@@ -13,7 +13,7 @@ PIXEL_LEVELS_FLOAT = (0.75,0.5,0.25,0.1)
 def get_pixel(brightness):
     return smply.itercheck(PIXEL_LEVELS_FLOAT,PIXEL_LEVELS_CHAR,brightness,smply.supeq)
 
-class matscreen:
+class Screen:
     def __init__(self,res_w,res_h):
         self.res_w=res_w
         self.res_h=res_h
@@ -29,7 +29,7 @@ class matscreen:
         l=""
         for i in range(self.res_h):
             for k in range(self.res_w):
-                v=color4(self.pixels[i][k][0],self.pixels[i][k][1],self.pixels[i][k][2],self.pixels[i][k][3])
+                v=Color4(self.pixels[i][k][0],self.pixels[i][k][1],self.pixels[i][k][2],self.pixels[i][k][3])
                 x=v.fbrightness()
                 l=f"{smply.concat(l,get_pixel(x))} "
                 ##l = l + str(self.pixels[i][k][0]) +", "+ str(self.pixels[i][k][1]) +"," + str(self.pixels[i][k][2]) + " | "
@@ -41,7 +41,7 @@ class matscreen:
         l=""
         for i in range(self.res_h):
             for k in range(self.res_w):
-                v=color4(self.pixels[i][k][0],self.pixels[i][k][1],self.pixels[i][k][2],self.pixels[i][k][3])
+                v=Color4(self.pixels[i][k][0],self.pixels[i][k][1],self.pixels[i][k][2],self.pixels[i][k][3])
                 x=v.fbrightness()
                 l = l + f"[{round(v.r,2)},{round(v.g,2)},{round(v.b,2)},{round(v.a,2)}] | {round(x*100,2)}%, "
             write_to_file(f,l)

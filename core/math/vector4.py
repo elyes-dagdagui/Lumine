@@ -1,7 +1,7 @@
 # vector4.py
 
 import math
-class vector4:
+class Vector4:
     def __init__(self):
         self.x=0
         self.y=0
@@ -20,7 +20,7 @@ class vector4:
         return math.sqrt(x*x+y*y+z*z+w*w)        
     def normalized(self):
         m=self.magnitude()
-        v=vector4()
+        v=Vector4()
         v.set(self.x/m,self.y/m,self.z/m,self.w/m)
         return v
     def get4(self):
