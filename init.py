@@ -16,8 +16,8 @@ NUMERICAL_FORM_PATH="text\\matrix.txt"
 
 customio.dir_create(TEXT_PATH)
 
-WIDTH=400
-HEIGHT=400
+WIDTH=100  
+HEIGHT=100
 gui=MAIN_GUI(WIDTH,HEIGHT)
 A1=color4(1,0,0.75,1)
 A2=color4(1,1,0.75,1)
@@ -29,7 +29,7 @@ RED=color4(1,0,0,1)
 def main():
     M1=matscreen(WIDTH,HEIGHT)
     sb=shaderbasic(2)
-    sb.slope2color(M1,A2,A1,0.7,2)
+    sb.slope2color(M1,A2,A1,1,2)
     M1.save(NUMERICAL_FORM_PATH)
     gui.setup(M1)
     gui.run_normally()
